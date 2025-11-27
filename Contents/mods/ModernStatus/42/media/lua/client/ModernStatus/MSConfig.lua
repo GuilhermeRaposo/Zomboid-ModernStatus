@@ -225,7 +225,8 @@ function MSConfig.getDefaultGlobalConfig()
     return {
         controlPosition = {x = 304, y = 64},
         multiDragMode = false,
-        hideOriginalMoodles = false
+        hideOriginalMoodles = false,
+        circularSize = 64
     }
 end
 
@@ -310,6 +311,24 @@ function MSConfig.updateIndicatorConfig(playerNum, indicatorType, key, value)
     end
     
     config.indicators[indicatorType][key] = value
+    MSConfig.saveConfig(config, playerNum)
+end
+
+function MSConfig.updateAllIndicatorsSize(playerNum, size)
+    local config = MSConfig.loadConfig(playerNum)
+
+    if not config then
+        config = MSConfig.createDefaultConfig(playerNum)
+    end
+
+    local indicators = config.indicators
+
+    for key,value in pairs(indicators) do
+        indicators[key]["circularSize"] = size
+        local cacheKey = tostring(playerNum) .. "_" .. key
+        MSConfig.configCache[cacheKey] = indicators[key]
+    end
+
     MSConfig.saveConfig(config, playerNum)
 end
 

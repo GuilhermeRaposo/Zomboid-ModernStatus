@@ -129,6 +129,25 @@ function StatusWidget.createUI(playerIndex, player)
     StatusWidget.globalControls[playerIndex] = globalControl
 end
 
+function StatusWidget.resetAllIndicatorSizes(playerIndex)
+    if not StatusWidget.indicators[playerIndex] then return end
+
+    for name, indicator in pairs(StatusWidget.indicators[playerIndex]) do
+        local config = MSConfig.getIndicatorConfig(playerIndex, indicator:getType())
+        if indicator.isBarStyle then
+            -- Reset to configured bar size or default
+            local barSize = config.barSize
+            indicator:setWidth(barSize.width)
+            indicator:setHeight(barSize.height)
+        else
+            -- Reset to configured circular size or default
+            local circularSize = config.circularSize or 48
+            indicator:setWidth(circularSize)
+            indicator:setHeight(circularSize)
+        end
+    end
+end
+
 -- ---------------------------------------------------------------------------------------- --
 -- Animations
 -- ---------------------------------------------------------------------------------------- --

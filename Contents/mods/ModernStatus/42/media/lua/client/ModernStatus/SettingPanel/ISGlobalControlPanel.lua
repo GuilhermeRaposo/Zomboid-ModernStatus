@@ -57,6 +57,15 @@ function ISGlobalControlPanel:onRightMouseDown(x, y)
         multiDragText = multiDragText .. getText("IGUI_ModernStatus_off")
     end
     context:addOption(multiDragText, self, ISGlobalControlPanel.toggleMultiDragMode)
+
+    -- globalCircularSize
+    local globalCircularSizeText = getText("IGUI_ModernStatus_GlobalCircularSize")
+    context:addOption(globalCircularSizeText, nil, function()
+        local globalCircularSizePanel = MS_GlobalCircularSizePanel:new(200, 200, 350, 300, self.playerIndex)
+        globalCircularSizePanel:initialise()
+        globalCircularSizePanel:instantiate()
+        globalCircularSizePanel:addToUIManager()
+    end)
     
     -- hide/show Moodle
     local hideOriginalMoodlesText = getText("IGUI_ModernStatus_HideMoodles")
