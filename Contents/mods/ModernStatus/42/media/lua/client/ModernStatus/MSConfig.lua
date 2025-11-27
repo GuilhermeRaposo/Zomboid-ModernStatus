@@ -341,7 +341,7 @@ function MSConfig.getGlobalConfig(playerNum)
     
     local config = MSConfig.loadConfig(playerNum)
     
-    if not config or not config.globalSettings then
+    if not config or not config.globalSettings or not config.globalSettings.circularSize then
         config = MSConfig.createDefaultConfig(playerNum)
         MSConfig.saveConfig(config, playerNum)
     end
